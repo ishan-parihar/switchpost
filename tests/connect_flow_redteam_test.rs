@@ -455,7 +455,13 @@ async fn every_google_provider_requests_a_compatible_scope_set() {
     // beside `calendar.events` - Google refuses the pair before any consent
     // screen exists. Each family is its own provider now, so each must ask
     // for one family only.
-    for id in ["youtube", "gmail", "calendar", "drive", "google_my_business"] {
+    for id in [
+        "youtube",
+        "gmail",
+        "calendar",
+        "drive",
+        "google_my_business",
+    ] {
         let provider = registry.get(id).expect("provider is registered");
         let scopes = provider.scopes();
 
@@ -912,8 +918,14 @@ async fn every_google_scoped_provider_requests_a_grantable_scope_set() {
     // root), so `youtube.readonly` or `drive.file` is caught without
     // editing this table.
     const CONFLICTING_FAMILIES: &[(&str, &str)] = &[
-        ("https://www.googleapis.com/auth/youtube", "https://www.googleapis.com/auth/drive"),
-        ("https://www.googleapis.com/auth/youtube", "https://www.googleapis.com/auth/calendar.events"),
+        (
+            "https://www.googleapis.com/auth/youtube",
+            "https://www.googleapis.com/auth/drive",
+        ),
+        (
+            "https://www.googleapis.com/auth/youtube",
+            "https://www.googleapis.com/auth/calendar.events",
+        ),
     ];
 
     let mut checked = 0usize;
@@ -1430,7 +1442,10 @@ async fn re_connecting_an_already_connected_page_succeeds() {
     let (status, body) = call(
         &state,
         "POST",
-        &format!("/api/integrations/{}/connect-page/{}", parent.id, page.internal_id),
+        &format!(
+            "/api/integrations/{}/connect-page/{}",
+            parent.id, page.internal_id
+        ),
         None,
     )
     .await;
@@ -1544,7 +1559,10 @@ async fn re_connecting_survives_a_provider_that_no_longer_lists_the_page() {
     let (status, body) = call(
         &state,
         "POST",
-        &format!("/api/integrations/{}/connect-page/{}", parent.id, page.internal_id),
+        &format!(
+            "/api/integrations/{}/connect-page/{}",
+            parent.id, page.internal_id
+        ),
         None,
     )
     .await;

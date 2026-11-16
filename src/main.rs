@@ -237,7 +237,6 @@ async fn main() -> anyhow::Result<()> {
         )))
     };
 
-
     let wa_client: switchpost::wa::OptionalWhaClient = if let Some(dir) = &config.whatsapp_store_dir
     {
         let store_dir = PathBuf::from(dir);

@@ -60,7 +60,9 @@ fn get(port: u16, path: &str, cookie: Option<&str>) -> std::io::Result<(u16, Str
         .unwrap_or_default();
     http(
         port,
-        &format!("GET {path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n{cookie}Connection: close\r\n\r\n"),
+        &format!(
+            "GET {path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n{cookie}Connection: close\r\n\r\n"
+        ),
     )
 }
 
@@ -170,8 +172,14 @@ fn compiled_binary_boots_serves_logs_in_and_integrates_with_the_cli() {
 
     // 3. the password gate: wrong password 401, right password sets a session
     let origin = format!("http://127.0.0.1:{port}");
-    let (status, _, _) = post_json(port, "/api/auth/login", r#"{"password":"wrong"}"#, None, &origin)
-        .expect("POST login");
+    let (status, _, _) = post_json(
+        port,
+        "/api/auth/login",
+        r#"{"password":"wrong"}"#,
+        None,
+        &origin,
+    )
+    .expect("POST login");
     assert_eq!(status, 401, "a wrong password must be rejected");
     let (status, headers, _) = post_json(
         port,
@@ -197,8 +205,8 @@ fn compiled_binary_boots_serves_logs_in_and_integrates_with_the_cli() {
     let (status, _, resp) =
         post_json(port, "/api/tags", &body, Some(&cookie), &origin).expect("POST /api/tags");
     assert_eq!(status, 200, "creating a tag must succeed: {resp}");
-    let created: serde_json::Value =
-        serde_json::from_str(&resp).unwrap_or_else(|e| panic!("create response must be JSON ({e}): {resp}"));
+    let created: serde_json::Value = serde_json::from_str(&resp)
+        .unwrap_or_else(|e| panic!("create response must be JSON ({e}): {resp}"));
     let tag_id = created["id"]
         .as_str()
         .unwrap_or_else(|| panic!("created tag must carry an id: {resp}"))
@@ -206,8 +214,14 @@ fn compiled_binary_boots_serves_logs_in_and_integrates_with_the_cli() {
 
     let (status, _, resp) = get(port, "/api/tags", Some(&cookie)).expect("GET /api/tags");
     assert_eq!(status, 200, "listing tags must be authenticated-200");
-    assert!(resp.contains(&tag_id), "the created tag must be listed: {resp}");
-    assert!(resp.contains(&marker), "the created tag name must be listed: {resp}");
+    assert!(
+        resp.contains(&tag_id),
+        "the created tag must be listed: {resp}"
+    );
+    assert!(
+        resp.contains(&marker),
+        "the created tag name must be listed: {resp}"
+    );
 
     // 5. server stops, then the CLI (same binary, same DB) sees the row
     drop(server);
@@ -231,11 +245,15 @@ fn compiled_binary_boots_serves_logs_in_and_integrates_with_the_cli() {
         .unwrap_or_else(|e| panic!("--json tags list must emit JSON ({e}): {stdout}"));
     let listed = parsed["data"].as_array().cloned().unwrap_or_default();
     assert!(
-        listed.iter().any(|t| t["id"].as_str() == Some(tag_id.as_str())),
+        listed
+            .iter()
+            .any(|t| t["id"].as_str() == Some(tag_id.as_str())),
         "the CLI must list the tag the REST API created (id {tag_id}): {stdout}"
     );
     assert!(
-        listed.iter().any(|t| t["name"].as_str() == Some(marker.as_str())),
+        listed
+            .iter()
+            .any(|t| t["name"].as_str() == Some(marker.as_str())),
         "the CLI row must carry the tag name: {stdout}"
     );
 
