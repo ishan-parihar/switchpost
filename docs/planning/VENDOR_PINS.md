@@ -65,7 +65,7 @@ pin; the `<!-- vendor-pull:begin/end -->` block in §6 is the only part the scri
 | `glass_pumpkin` | registry | `^1.6` | `1.9.1` | `1a36979d857bcca97269ce131d225ed43289c6613a86067831b34b3171765913` | https://github.com/mikelodder7/glass_pumpkin | - |
 | `grammers-crypto` | registry | `0.7` | `0.7.0` | `17c75ce8d715d407a5767a94b5fd7b210106ec5c29c7be8ff4dfdca58de4dcf6` | https://codeberg.org/Lonami/grammers | - |
 | `core2` | vendor | `patch.crates-io` | `0.4.0` | `047d324a14bf6e1b84770b8f9d4d69990d75ae7af9b2b28b83f702e5718c6b31` | https://github.com/bbqsrc/core2 | - |
-| `gog-google-port` | port | `n/a` | `unpinned` | `n/a` | `UNRESOLVED` | `src/social/google.rs;src/social/calendar.rs;src/social/drive.rs;src/social/google_my_business.rs` |
+| `gog-google-port` | port | `n/a` | `unpinned` | `n/a` | `UNRESOLVED` | `src/social/google_oauth.rs;src/social/calendar.rs;src/social/drive.rs;src/social/google_my_business.rs` |
 <!-- vendor-pins:table:end -->
 
 Columns: `kind` is `registry` (crates.io — `resolved` + `checksum` are the rev), `vendor`
