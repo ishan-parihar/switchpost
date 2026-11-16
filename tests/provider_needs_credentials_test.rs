@@ -38,16 +38,16 @@ fn every_provider_hint_names_upper_snake_env_vars() {
              vars, or say `No env var` and name what to paste ({hint:?})"
         );
         if !hint.to_lowercase().contains("no env var") {
-        // The env var names are the actionable half. A hint with none is a
-        // sentence the founder cannot type into a .env.
-        let has_var = hint
-            .split(|c: char| !c.is_ascii_uppercase() && !c.is_ascii_digit() && c != '_')
-            .any(|tok| tok.len() >= 4 && tok.contains('_'));
-        assert!(
-            has_var,
-            "{id}: the hint names no env var ({hint:?}), so the tile cannot tell \
+            // The env var names are the actionable half. A hint with none is a
+            // sentence the founder cannot type into a .env.
+            let has_var = hint
+                .split(|c: char| !c.is_ascii_uppercase() && !c.is_ascii_digit() && c != '_')
+                .any(|tok| tok.len() >= 4 && tok.contains('_'));
+            assert!(
+                has_var,
+                "{id}: the hint names no env var ({hint:?}), so the tile cannot tell \
              the founder what to set"
-        );
+            );
         }
     }
 }

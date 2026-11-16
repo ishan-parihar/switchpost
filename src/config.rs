@@ -873,7 +873,10 @@ mod tests {
         config.telegram_api_id = None;
         config.telegram_api_hash = None;
         assert_eq!(config.telegram_api_id_resolved(), DEFAULT_TELEGRAM_API_ID);
-        assert_eq!(config.telegram_api_hash_resolved(), DEFAULT_TELEGRAM_API_HASH);
+        assert_eq!(
+            config.telegram_api_hash_resolved(),
+            DEFAULT_TELEGRAM_API_HASH
+        );
         assert!(
             config.provider_credentials("telegram-user").is_some(),
             "telegram-user must be connectable with a phone number alone"

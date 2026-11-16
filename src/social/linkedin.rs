@@ -58,7 +58,11 @@ impl LinkedInProvider {
     // before `cargo run`, which is why `.env.example` documents it beside the
     // connect flow. Reading it here also keeps the helper trivially testable.
     pub fn member_social_read_scope(&self) -> Vec<String> {
-        if std::env::var("LINKEDIN_ENABLE_MEMBER_SOCIAL_READ").ok().as_deref() == Some("1") {
+        if std::env::var("LINKEDIN_ENABLE_MEMBER_SOCIAL_READ")
+            .ok()
+            .as_deref()
+            == Some("1")
+        {
             vec!["r_member_social".into()]
         } else {
             vec![]

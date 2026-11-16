@@ -280,9 +280,7 @@ fn the_composer_collects_every_provider_setting_the_providers_read() {
              (AGENTS.md 9.28)"
         );
         assert!(
-            promises
-                .iter()
-                .any(|(p, k)| p == provider && k == key),
+            promises.iter().any(|(p, k)| p == provider && k == key),
             "the composer's PROVIDER_FIELDS table must carry `{key}` for {provider} - the key is \
              read by {provider}'s provider, so it belongs to that provider's card"
         );
