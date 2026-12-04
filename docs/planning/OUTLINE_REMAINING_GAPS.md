@@ -18,6 +18,22 @@ and the ordering is by *consequence to the founder*, not by size:
 
 ---
 
+
+## Contents
+
+- [The queue](#the-queue)
+- [§1 — G-01 + G-02: a good token is discarded (the reported bug)](#1-g-01-g-02-a-good-token-is-discarded-the-reported-bug)
+  - [The test, and why it is a source-shape pin](#the-test-and-why-it-is-a-source-shape-pin)
+  - [What each file changes](#what-each-file-changes)
+- [§2 — G-04: one helper, four call sites](#2-g-04-one-helper-four-call-sites)
+- [§3 — G-05: the same defect drops a POST](#3-g-05-the-same-defect-drops-a-post)
+- [§4 — The UI gaps (register rows UI-C0 … UI-V1)](#4-the-ui-gaps-register-rows-ui-c0-ui-v1)
+- [§5 — Google-Suite grouping: blocked on a PLATFORM constraint, not code](#5-google-suite-grouping-blocked-on-a-platform-constraint-not-code)
+- [§6 — Credential-gated and decision-gated items](#6-credential-gated-and-decision-gated-items)
+- [§7 — Already resolved, recorded so it is not re-opened](#7-already-resolved-recorded-so-it-is-not-re-opened)
+
+---
+
 ## The queue
 
 | # | Item | Where | Priority | Size | What is actually wrong |

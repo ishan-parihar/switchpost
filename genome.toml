@@ -48,7 +48,9 @@ dated_pattern = "OUTLINE-|AUDIT_|GAPS_"
 # a claim about a file called `.rs`, and the pointer it really names
 # (`src/social/`) was never the problem. Naming the extension once here is the
 # repo saying "this is prose", which is what pointer_ignore is for.
-pointer_ignore = ".rs"
+# `graph.threads.net/debug_token` is an HTTPS endpoint named in the CH-LOGIN
+# register row, not a repo path — same prose-not-pointer class as `.rs`.
+pointer_ignore = ".rs graph.threads.net/debug_token"
 # The gate is the library test suite only. The full `cargo test` also builds
 # the `tests/live_*` binaries, which call the real provider APIs and are not
 # `#[ignore]`d — a full-suite gate would hit the network on every close.
