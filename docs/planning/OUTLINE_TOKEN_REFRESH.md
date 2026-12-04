@@ -11,6 +11,23 @@ Nothing in this document is applied. It is the queue.
 
 ---
 
+
+## Contents
+
+- [The mechanism, in one paragraph](#the-mechanism-in-one-paragraph)
+- [G-01 — `linkedin`: a cosmetic profile fetch discards a GOOD token ★ the reported bug](#g-01-linkedin-a-cosmetic-profile-fetch-discards-a-good-token-the-reported-bug)
+- [G-02 — the same defect at two more sites](#g-02-the-same-defect-at-two-more-sites)
+- [G-03 — `refresh_needed` is sticky, and reclaim is manual](#g-03-refresh-needed-is-sticky-and-reclaim-is-manual)
+- [G-04 — fix the cause in ONE place, not in three](#g-04-fix-the-cause-in-one-place-not-in-three)
+- [G-05 — `resolve_token` (pre-publish) has the same blast radius, worse](#g-05-resolve-token-pre-publish-has-the-same-blast-radius-worse)
+- [G-06 — the passive paths that nobody has audited for `needs_cron_refresh`](#g-06-the-passive-paths-that-nobody-has-audited-for-needs-cron-refresh)
+- [G-07 — two false alarms, recorded so nobody re-raises them](#g-07-two-false-alarms-recorded-so-nobody-re-raises-them)
+- [Recommended order](#recommended-order)
+- [G-08 — the feed's refresh+fallback block is written twice (recorded, not fixed)](#g-08-the-feeds-refreshfallback-block-is-written-twice-recorded-not-fixed)
+- [G-09 — three more false alarms, recorded so nobody re-raises them](#g-09-three-more-false-alarms-recorded-so-nobody-re-raises-them)
+
+---
+
 ## The mechanism, in one paragraph
 
 A scheduler tick calls `proactive_token_refresh` (`scheduler/mod.rs:443`).

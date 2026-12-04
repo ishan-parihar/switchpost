@@ -6,6 +6,31 @@ about either.
 
 ---
 
+
+## Contents
+
+- [1. What the measurement found, so the plan is not built on a guess](#1-what-the-measurement-found-so-the-plan-is-not-built-on-a-guess)
+  - [1.1 The server side already exists. This is a client gap, not a server one.](#11-the-server-side-already-exists-this-is-a-client-gap-not-a-server-one)
+  - [1.2 Both clients are local-only, and for one precise reason each.](#12-both-clients-are-local-only-and-for-one-precise-reason-each)
+  - [1.3 The plan's smallest honest step is smaller than "a remote CLI".](#13-the-plans-smallest-honest-step-is-smaller-than-a-remote-cli)
+  - [1.4 The remote-agent gap does not exist, and a plan written without](#14-the-remote-agent-gap-does-not-exist-and-a-plan-written-without)
+  - [checking would have built it](#checking-would-have-built-it)
+- [2. What postiz actually does (measured, and it is not what you'd guess)](#2-what-postiz-actually-does-measured-and-it-is-not-what-youd-guess)
+- [3. The plan](#3-the-plan)
+  - [Phase 1 — Make the seam a transport, for the CLI only](#phase-1-make-the-seam-a-transport-for-the-cli-only)
+  - [Phase 2 — Close the key-scope hole the plan exposes](#phase-2-close-the-key-scope-hole-the-plan-exposes)
+  - [Phase 3 — DELETED. MCP over HTTP already ships.](#phase-3-deleted-mcp-over-http-already-ships)
+  - [Phase 4 — Documentation and key hygiene](#phase-4-documentation-and-key-hygiene)
+- [4. Scope discipline (what this plan must not become)](#4-scope-discipline-what-this-plan-must-not-become)
+- [5. Two overflow fixes, and which one the report was about](#5-two-overflow-fixes-and-which-one-the-report-was-about)
+  - [5.1 The channel rail's action buttons sat on top of the channel name](#51-the-channel-rails-action-buttons-sat-on-top-of-the-channel-name)
+  - [5.2 The calendar header wrapped into two and then three rows - THE REPORT](#52-the-calendar-header-wrapped-into-two-and-then-three-rows---the-report)
+  - [5.3 Proof, both directions](#53-proof-both-directions)
+  - [5.4 Siblings checked, not changed](#54-siblings-checked-not-changed)
+- [6. Order, and why](#6-order-and-why)
+
+---
+
 ## 1. What the measurement found, so the plan is not built on a guess
 
 ### 1.1 The server side already exists. This is a client gap, not a server one.
