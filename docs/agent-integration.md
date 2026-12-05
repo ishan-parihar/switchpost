@@ -1,3 +1,8 @@
+---
+verified: "3d32dc8d7585d49b5f6e298cb3e4c879df3610fe"
+covers: "src/**"
+---
+
 # Agent integration
 
 Moved out of the README to keep it short. Content is unchanged.

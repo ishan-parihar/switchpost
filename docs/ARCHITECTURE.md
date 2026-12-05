@@ -1,3 +1,8 @@
+---
+verified: "3d32dc8d7585d49b5f6e298cb3e4c879df3610fe"
+covers: "src/**"
+---
+
 # How switchpost is put together
 
 **What this document is.** How switchpost fits together, written for someone who
