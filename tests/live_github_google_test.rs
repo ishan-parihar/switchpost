@@ -90,6 +90,7 @@ const GH_OWNER: &str = "ishan-parihar";
 const GH_REPO: &str = "switchpost";
 
 #[tokio::test]
+#[ignore = "requires live creds"]
 async fn test_gh_user() {
     let c = get_config();
     let gh = GithubProvider::new(&c);
@@ -103,6 +104,7 @@ async fn test_gh_user() {
 }
 
 #[tokio::test]
+#[ignore = "requires live creds"]
 async fn test_gh_auth_user() {
     let c = get_config();
     let gh = GithubProvider::new(&c);
@@ -117,6 +119,7 @@ async fn test_gh_auth_user() {
 }
 
 #[tokio::test]
+#[ignore = "requires live creds"]
 async fn test_gh_repos() {
     let c = get_config();
     let gh = GithubProvider::new(&c);
@@ -200,6 +203,7 @@ async fn test_gh_releases() {
 }
 
 #[tokio::test]
+#[ignore = "requires live creds"]
 async fn test_gh_search_repos() {
     let c = get_config();
     let gh = GithubProvider::new(&c);
@@ -212,6 +216,7 @@ async fn test_gh_search_repos() {
 }
 
 #[tokio::test]
+#[ignore = "requires live creds"]
 async fn test_gh_search_code() {
     let c = get_config();
     let gh = GithubProvider::new(&c);

@@ -41,6 +41,7 @@ async fn test_headers(headers: &[(&str, &str)], label: &str) {
 }
 
 #[tokio::test]
+#[ignore = "requires live creds"]
 async fn test_x_headers_bisect() {
     eprintln!("=== Header bisect ===");
 
@@ -144,6 +145,7 @@ async fn test_x_headers_bisect() {
 }
 
 #[tokio::test]
+#[ignore = "requires live creds"]
 async fn test_wreq_no_emulation() {
     let client = wreq::Client::builder()
         .user_agent("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -176,6 +178,7 @@ async fn test_wreq_no_emulation() {
 }
 
 #[tokio::test]
+#[ignore = "requires live creds"]
 async fn test_wreq_chrome131() {
     let (at, ct0) = get_cookies();
     let cookies = format!("auth_token={at}; ct0={ct0}");
@@ -209,6 +212,7 @@ async fn test_wreq_chrome131() {
 }
 
 #[tokio::test]
+#[ignore = "requires live creds"]
 async fn test_xprovider_emulation_headers() {
     // Replicate how XProvider builds its wreq client:
     // .default_headers(headers) then .emulation(Chrome131)

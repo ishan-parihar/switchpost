@@ -294,6 +294,7 @@ async fn test_multi_account_data_model() {
 // ── Test 7: MCP tool router registration ────────────────────────
 
 #[tokio::test]
+#[ignore = "requires live creds"]
 async fn test_mcp_tools_registration() {
     // Verify that the MCP server handler can be instantiated
     let config = get_config();

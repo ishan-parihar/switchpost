@@ -258,6 +258,7 @@ async fn test_linkedin_page_auth_url_generation() {
 // ═════════════════════════════════════════════════════════════════
 
 #[tokio::test]
+#[ignore = "requires live creds"]
 async fn test_linkedin_credentials_loaded() {
     let config = get_config();
 
@@ -293,6 +294,7 @@ async fn test_linkedin_credentials_loaded() {
 }
 
 #[tokio::test]
+#[ignore = "requires live creds"]
 async fn test_linkedin_provider_constructors() {
     let config = get_config();
 
@@ -322,6 +324,7 @@ async fn test_linkedin_provider_constructors() {
 // with real DB. Since no LinkedIn integrations exist, tests verify correct error handling.
 
 #[tokio::test]
+#[ignore = "requires live creds"]
 async fn test_linkedin_mcp_server_startup_and_registration() {
     let state = create_test_state(&get_config()).await;
     let server = SwitchpostMcpServer::new(state.clone());

@@ -852,6 +852,7 @@ async fn test_linkedin_mcp_tool_handler_full_chain() {
 // ── Provider Configuration Verification ─────────────────────
 
 #[tokio::test]
+#[ignore = "requires live creds"]
 async fn test_ias_and_threads_credentials_loaded() {
     let config = get_config();
 
