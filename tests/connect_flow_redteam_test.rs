@@ -1199,7 +1199,7 @@ async fn a_caller_supplied_redirect_uri_is_validated_not_honoured() {
             .get("error")
             .and_then(|e| e.as_str())
             .unwrap_or("")
-            .contains("INSTAGRAM_CLIENT_ID")
+            .contains("is not configured")
         {
             note_unconfigured("a_caller_supplied_redirect_uri_is_validated_not_honoured");
             return;
@@ -1261,7 +1261,7 @@ async fn a_redirect_uri_pointing_at_another_host_is_refused() {
         if status == StatusCode::BAD_REQUEST {
             let parsed = parse_json("connect foreign redirect_uri", status, &body);
             let msg = parsed.get("error").and_then(|e| e.as_str()).unwrap_or("");
-            if msg.contains("INSTAGRAM_CLIENT_ID") {
+            if msg.contains("is not configured") {
                 note_unconfigured("a_redirect_uri_pointing_at_another_host_is_refused");
                 continue;
             }
@@ -1305,7 +1305,7 @@ async fn omitting_redirect_uri_still_uses_the_deployed_callback() {
             .get("error")
             .and_then(|e| e.as_str())
             .unwrap_or("")
-            .contains("INSTAGRAM_CLIENT_ID")
+            .contains("is not configured")
         {
             note_unconfigured("omitting_redirect_uri_still_uses_the_deployed_callback");
             return;
@@ -1338,7 +1338,7 @@ fn extract_authorize_url(status: StatusCode, body: &str) -> String {
     if status == StatusCode::BAD_REQUEST {
         let parsed = parse_json("connect authorize url", status, body);
         let msg = parsed.get("error").and_then(|e| e.as_str()).unwrap_or("");
-        if msg.contains("INSTAGRAM_CLIENT_ID") || msg.contains("credentials") {
+        if msg.contains("is not configured") || msg.contains("credentials") {
             // The provider is not configured here, so the connect request was
             // refused at the credentials gate - which is BEFORE
             // `redirect_uri` validation. Nothing about redirect_uri ran; say so
