@@ -75,3 +75,10 @@ frontend/package-lock.json
 *.genome-tmp
 .genome/
 .serena/
+
+# Sanitization hygiene (portfolio-sanitize_q4m8)
+.env.*
+!.env.example
+*.pem
+_kernel/
+__pycache__/
